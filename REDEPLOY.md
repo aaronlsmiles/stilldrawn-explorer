@@ -70,6 +70,7 @@ Uploads everything under `pipeline/out/media` (run `uv run python -m stilldrawn_
 Public. `tools/stage-preview.sh production` stages `deploy/production/`: the same layout as a preview, without the noindex header (`check-stage.mjs` demands noindex on a preview and forbids it in production).
 
 1. **Env vars, production environment:** `SUPABASE_URL`, `SUPABASE_SECRET_KEY`, `CRON_SECRET`. Each value is piped from `op read` into `vercel env add <NAME> production`, as for the preview; never typed or echoed.
+   - **Shared with Ink Under Motion (30 Nov 2026):** the public rating at inkundermotion.studionephele.com (Vercel project `inkundermotion-rate`) stores its submissions in this Supabase project's `blindpanel` schema and uses the same `SUPABASE_URL`, `SUPABASE_SECRET_KEY` and `CRON_SECRET`. Rotating either secret means updating both Vercel projects, or the other one stops saving answers without warning. The insert caps (500 a day, 20,000 in all) are database-wide, so the two studies share them.
 2. **Domain:** `vercel domains add stilldrawn.studionephele.com stilldrawn-explorer --scope "$VERCEL_SCOPE"`, then in Cloudflare (Aaron) a CNAME `stilldrawn` → `cname.vercel-dns.com`, DNS only (grey cloud), so Vercel issues the certificate.
 3. **Deploy:** `G5_GO_LIVE=yes tools/deploy-production.sh` (it refuses without the variable). Vercel registers the daily cron from `vercel.json` on production deploys only.
 4. **Aliases:** a production deploy also gets Vercel's default `stilldrawn-explorer.vercel.app`, which is public. Share only `stilldrawn.studionephele.com`.
