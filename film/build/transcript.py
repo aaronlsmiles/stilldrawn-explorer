@@ -22,7 +22,9 @@ def main():
     v = cfg["voice"]
     md = ["# Narration", "",
           "Generated from `film/build/films.json` by `film/build/transcript.py`; edit the list, not this file. Each line is read by the film's voice and, unless marked *spoken only*, shown as the subtitle. Every figure comes from the data contract (`film/build/facts.py`). Lines play in order from their marks; the picture runs on if a line needs longer.", "",
-          f"**Voice:** {v['name']} ({'saved, id in films.json' if v.get('id') else 'not yet designed'}). Design prompt: \"{v['design']}\" Acting direction: \"{v['acting']}\"", ""]
+          (f"**Voice:** {v['name']}, a voice designed with ElevenLabs ({v['design_model']}) and read with {v['model_id']} (saved, id in films.json). Design prompt: \"{v['design']}\""
+           if v.get("provider") == "elevenlabs" else
+           f"**Voice:** {v['name']} ({'saved, id in films.json' if v.get('id') else 'not yet designed'}). Design prompt: \"{v['design']}\" Acting direction: \"{v['acting']}\""), ""]
     for fid, film in cfg["films"].items():
         md += [f"## {TITLES.get(fid, fid)}", "", "| Beat | Spoken | Subtitle |", "|---|---|---|"]
         chars = 0

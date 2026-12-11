@@ -372,33 +372,50 @@
   }
  },
  "voice": {
+  "provider": "elevenlabs",
   "name": "Studio Nephele narrator",
-  "design": "Someone who builds things, showing a friend what surprised them. Conversational, quick-witted, curious and a little wry; confident without selling. Grounded and direct with some texture in the voice, never soft, breathy or announcer-polished. Natural rhythm, a smile you can hear, no upward inflection at the ends of lines.",
-  "audition": "Same panel, same camera push. Wan two point two drifts 0.96 of a pixel. Gen four point five? 7.58.",
-  "acting": "Conversational and quick, a wry smile; showing a friend something surprising.",
-  "speed": 1.0,
-  "id": "318c59ab-d934-4bd4-86c5-272965b8d2f0",
+  "id": "eqoBqeXY7YCEjXwuss0N",
+  "model_id": "eleven_v4",
+  "settings": {},
+  "seed": 11,
+  "design": "A man in his mid-thirties from south-east London, a mid-low voice with real texture and a slight rasp. He talks like an engineer showing a friend something odd he found at his desk: half-amused, quick, a little wry, thinking as he speaks. Unpolished and close, recorded in a quiet small room, natural breaths, uneven pacing, the odd tiny hesitation. Not a narrator, presenter, audiobook or advert voice; no announcer polish, no upward inflection at the ends of lines.",
+  "design_model": "eleven_ttv_v3",
+  "design_seed": 11,
+  "audition": "Same panel, same camera push. Wan two point two drifts 0.96 of a pixel. Gen four point five? 7.58. Wan wins on stability. But it barely moved. So is the score measuring stability, or stillness?",
+  "acting": "",
+  "picked": "a-london-2",
+  "generated_voice_id": "eqoBqeXY7YCEjXwuss0N",
+  "picked_note": "Aaron, 11 Dec 2026: 'go with a-london-2'; brief rule from him: 'It cannot be common or ring like AI Slop'. Six previews in film/vo/design-el/.",
   "identity": "studio/docs/studio-nephele-identity.md (sharp, hands-on, candid, ink and machine)",
-  "variants": [
-   {
-    "label": "f-london",
-    "description": "A woman in her early thirties from London, a clear, slightly low voice with a bit of grit; modern creative-studio energy."
-   },
-   {
-    "label": "f-north",
-    "description": "A woman in her late twenties with a Northern English accent, bright and direct, with a dry sense of humour."
-   },
-   {
-    "label": "m-london",
-    "description": "A man in his thirties from London, a mid-low voice with a little texture; relaxed, sharp and modern."
-   },
-   {
-    "label": "m-north",
-    "description": "A man in his thirties with a Northern English accent, warm grit in the voice, direct and playful."
-   }
-  ],
-  "picked": "m-london",
-  "context_generation": "bd4b264a-422a-4f8e-b01e-7d017ddc5763",
-  "version": null
+  "hume": {
+   "name": "Studio Nephele narrator",
+   "design": "Someone who builds things, showing a friend what surprised them. Conversational, quick-witted, curious and a little wry; confident without selling. Grounded and direct with some texture in the voice, never soft, breathy or announcer-polished. Natural rhythm, a smile you can hear, no upward inflection at the ends of lines.",
+   "audition": "Same panel, same camera push. Wan two point two drifts 0.96 of a pixel. Gen four point five? 7.58.",
+   "acting": "Conversational and quick, a wry smile; showing a friend something surprising.",
+   "speed": 1.0,
+   "id": "318c59ab-d934-4bd4-86c5-272965b8d2f0",
+   "identity": "studio/docs/studio-nephele-identity.md (sharp, hands-on, candid, ink and machine)",
+   "variants": [
+    {
+     "label": "f-london",
+     "description": "A woman in her early thirties from London, a clear, slightly low voice with a bit of grit; modern creative-studio energy."
+    },
+    {
+     "label": "f-north",
+     "description": "A woman in her late twenties with a Northern English accent, bright and direct, with a dry sense of humour."
+    },
+    {
+     "label": "m-london",
+     "description": "A man in his thirties from London, a mid-low voice with a little texture; relaxed, sharp and modern."
+    },
+    {
+     "label": "m-north",
+     "description": "A man in his thirties with a Northern English accent, warm grit in the voice, direct and playful."
+    }
+   ],
+   "picked": "m-london",
+   "context_generation": "bd4b264a-422a-4f8e-b01e-7d017ddc5763",
+   "version": null
+  }
  }
 }

@@ -1,7 +1,11 @@
-"""Narration for the films with Hume's Octave TTS: design a voice, save it, then read every line.
+"""Narration for the films: read every line with the voice in films.json "voice". Its "provider" picks the service:
+"elevenlabs" (the current voice, designed and saved in the ElevenLabs account) or Hume's Octave (unset; the first
+cut's voice, kept in "voice.hume"). design and save are Hume's; an ElevenLabs voice is designed and saved with the
+studio's pinned ElevenLabs CLI (film/vo/design-el/ holds the briefs and previews).
 
-Run under op run so the key never sits in a file (it reads HUME_API_KEY):
-    op run --env-file=$HOME/projects/studio/tools/hume.env.op -- python3 film/build/voice.py <command>
+Run under op run so the key never sits in a file:
+    op run --env-file=$HOME/projects/studio/tools/elevenlabs.env.op -- python3 film/build/voice.py lines [p01 p10]
+    op run --env-file=$HOME/projects/studio/tools/hume.env.op -- python3 film/build/voice.py <command>   (Hume)
 
 Commands (each prints the characters it would send and stops unless --yes is given; characters are what Hume bills):
     design                  one candidate voice per "voice.variants" entry (shared "voice.design" + the variant), or
@@ -12,13 +16,15 @@ Commands (each prints the characters it would send and stops unless --yes is giv
     lines [p01 p10]         read every narration line not yet read with the saved voice; writes
                             film/vo/<film>/<key>.wav and lines.json (text, generation id, duration, characters)
 
-A line's key is a hash of its spoken text, the voice id and the acting direction, so editing a line reads only
-that line again. film/vo/ is not committed (the reads are paid; keep a copy).
+A line's key is a hash of its spoken text, the voice id and the acting direction (with ElevenLabs, also the model
+and voice settings), so editing a line reads only that line again. film/vo/ is not committed (the reads are paid;
+keep a copy).
 """
 import base64
 import hashlib
 import json
 import os
+import subprocess
 import sys
 import time
 import urllib.error
@@ -78,7 +84,10 @@ def narration(cfg, film_id, facts):
 
 def line_key(cfg, say):
     v = cfg["voice"]
-    return hashlib.sha1(json.dumps([say, v.get("id"), v.get("acting", ""), v.get("speed", 1)]).encode()).hexdigest()[:12]
+    parts = [say, v.get("id"), v.get("acting", ""), v.get("speed", 1)]
+    if v.get("provider") == "elevenlabs":  # appended, so the Hume reads keep their keys
+        parts += [v.get("model_id"), v.get("settings", {})]
+    return hashlib.sha1(json.dumps(parts, sort_keys=True).encode()).hexdigest()[:12]
 
 
 def gate(chars, what):
@@ -153,8 +162,67 @@ def lines(cfg, ids):
         print(f"{fid} {k} {g['duration']:.2f} s  {say}")
 
 
+EL_API = "https://api.elevenlabs.io/v1/text-to-speech"
+EL_FORMAT = "mp3_44100_192"  # the best the Creator plan allows (44.1 kHz PCM needs Pro); decoded to wav for the edit
+
+
+def el_post(voice_id, body):
+    """(mp3 bytes, request id, characters billed). Stops on any error rather than retrying: a retry could bill twice."""
+    key = os.environ.get("ELEVENLABS_API_KEY")
+    if not key:
+        sys.exit("ELEVENLABS_API_KEY is not set: run under op run with the studio's tools/elevenlabs.env.op")
+    req = urllib.request.Request(f"{EL_API}/{voice_id}?output_format={EL_FORMAT}", data=json.dumps(body).encode(),
+                                 method="POST", headers={"xi-api-key": key, "Content-Type": "application/json"})
+    try:
+        with urllib.request.urlopen(req, timeout=180) as r:
+            return r.read(), r.headers.get("request-id"), r.headers.get("character-cost")
+    except urllib.error.HTTPError as e:
+        sys.exit(f"ElevenLabs {e.code}: {e.read().decode(errors='replace')[:500]}")
+
+
+def el_lines(cfg, ids):
+    """Each film's lines in order, each stitched to the up-to-3 reads before it (previous_request_ids) so the delivery
+    carries across lines; a re-read line is also stitched to the reads after it."""
+    v = cfg["voice"]
+    facts = F.build()
+    films = {fid: narration(cfg, fid, facts) for fid in ids}
+    todo = [(fid, k, say) for fid in ids for k, say in films[fid] if not (VO / fid / f"{k}.wav").exists()]
+    gate(sum(len(s) for *_, s in todo), f"lines: {len(todo)} to read with ElevenLabs {v['model_id']}")
+    for fid in ids:
+        d = VO / fid
+        d.mkdir(parents=True, exist_ok=True)
+        log_path = d / "lines.json"
+        log = json.loads(log_path.read_text()) if log_path.exists() else {}
+        order = [k for k, _ in films[fid]]
+        for i, (k, say) in enumerate(films[fid]):
+            if (d / f"{k}.wav").exists():
+                continue
+            rid = lambda ks: [log[x]["request_id"] for x in ks if log.get(x, {}).get("request_id")]
+            body = {"text": say, "model_id": v["model_id"], "voice_settings": v.get("settings") or None,
+                    "previous_request_ids": rid(order[max(0, i - 3):i])[-3:]}
+            nxt = rid(order[i + 1:i + 4])
+            if nxt:
+                body["next_request_ids"] = nxt
+            if v.get("seed") is not None:
+                body["seed"] = v["seed"]
+            mp3, request_id, cost = el_post(v["id"], body)
+            (d / f"{k}.mp3").write_bytes(mp3)
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(d / f"{k}.mp3"), str(d / f"{k}.wav")], check=True)
+            dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0",
+                                        str(d / f"{k}.wav")], capture_output=True, text=True, check=True).stdout)
+            log[k] = {"text": say, "provider": "elevenlabs", "request_id": request_id, "duration": round(dur, 3),
+                      "characters": len(say), "billed": int(cost) if cost and cost.isdigit() else cost}
+            log_path.write_text(json.dumps(log, indent=1, ensure_ascii=False) + "\n")
+            print(f"{fid} {k} {dur:.2f} s  billed {cost}  {say}")
+
+
 def main():
     cfg = json.loads((HERE / "films.json").read_text())
+    if cfg["voice"].get("provider") == "elevenlabs":
+        if len(sys.argv) > 1 and sys.argv[1] == "lines":
+            el_lines(cfg, [a for a in sys.argv[2:] if a in cfg["films"]] or list(cfg["films"]))
+            return
+        sys.exit("with an ElevenLabs voice only `lines` runs here; design and save voices with the pinned ElevenLabs CLI")
     cmd = sys.argv[1] if len(sys.argv) > 1 else ""
     if cmd == "design":
         design(cfg)
