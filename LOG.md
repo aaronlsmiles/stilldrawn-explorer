@@ -2,6 +2,13 @@
 
 Newest first. Written to be read in public: no account names, IDs or private repos.
 
+## 2026-12-11 — the films get a new voice
+
+- Both films are narrated again, by a voice designed for the studio with ElevenLabs instead of the earlier Hume Octave voice. The words, pictures and captions are the same; only the reading changed.
+- Every line was transcribed back and checked against the script before the cut. The only mismatch is "Wan", which comes back as "One", a word that sounds the same.
+- The new voice is a little slower within lines, with no extra pauses, so the blindpanel film's wide cut runs 47.4 s. Its target was widened from 47 to 48 s rather than speeding the voice up.
+- The new cut lives at its own address (`films/v2/`), so no cache serves the old one; the first cut stays at `films/v1/`.
+
 ## 2026-11-06 — drift where nothing should move: the answer
 
 - The page now carries the real results. The test asked whether the league punishes engines for doing the motion they were asked for. Measured only where nothing in the drawing should move, the gap between Gen-4.5 and Wan 2.2 barely changed: 3.8× to 3.3× under one mask set, 3.9× under the other. The registered rule calls that killed: the gap is real drift.

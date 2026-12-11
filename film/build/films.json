@@ -221,8 +221,9 @@
    "title": "blindpanel",
    "target": [
     43,
-    47
+    48
    ],
+   "target_note": "Widened from 43-47 s on 11 Dec 2026 (Aaron: keep the natural read). The ElevenLabs narrator (eleven_v4, no speed setting) reads about 3% slower within lines than the Hume voice did; the 16:9 cut runs 47.43 s with no added silence.",
    "poster": {
     "beat": "results",
     "at": 3
