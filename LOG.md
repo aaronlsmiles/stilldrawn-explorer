@@ -2,6 +2,13 @@
 
 Newest first. Written to be read in public: no account names, IDs or private repos.
 
+## 2026-12-15 — a deeper narrator
+
+- Both films are narrated again, by a deeper, rougher voice, designed for the studio in a fourth round of briefs. The words, pictures and captions are the same; only the reading changed.
+- Every line was transcribed back and checked against the script before the cut.
+- The new voice is slower, so the explorer film's tall cut runs 92.3 s. Its target was widened from 90 to 95 s rather than speeding the voice up.
+- The new cut lives at its own address (`films/v3/`); the earlier cuts stay at `films/v1/` and `films/v2/`.
+
 ## 2026-12-11 — the films get a new voice
 
 - Both films are narrated again, by a voice designed for the studio with ElevenLabs instead of the earlier Hume Octave voice. The words, pictures and captions are the same; only the reading changed.
