@@ -180,10 +180,17 @@ def el_post(voice_id, body):
         sys.exit(f"ElevenLabs {e.code}: {e.read().decode(errors='replace')[:500]}")
 
 
+def to_wav(mp3, wav, filt):
+    """The read as ElevenLabs sent it stays in the MP3; the WAV the edit mixes carries the voice's treatment, if any."""
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(mp3)] + (["-af", filt] if filt else []) + [str(wav)], check=True)
+
+
 def el_lines(cfg, ids):
     """Each film's lines in order, each stitched to the up-to-3 reads before it (previous_request_ids) so the delivery
     carries across lines; a re-read line is also stitched to the reads after it."""
     v = cfg["voice"]
+    tr = v.get("treatment") or {}
+    treat_name, treat_filter = (tr.get("name"), tr.get("filter", "")) if tr.get("on") else (None, "")
     facts = F.build()
     films = {fid: narration(cfg, fid, facts) for fid in ids}
     todo = [(fid, k, say) for fid in ids for k, say in films[fid] if not (VO / fid / f"{k}.wav").exists()]
@@ -196,6 +203,11 @@ def el_lines(cfg, ids):
         order = [k for k, _ in films[fid]]
         for i, (k, say) in enumerate(films[fid]):
             if (d / f"{k}.wav").exists():
+                if log.get(k, {}).get("treatment") != treat_name and (d / f"{k}.mp3").exists():
+                    to_wav(d / f"{k}.mp3", d / f"{k}.wav", treat_filter)
+                    log[k]["treatment"] = treat_name
+                    log_path.write_text(json.dumps(log, indent=1, ensure_ascii=False) + "\n")
+                    print(f"{fid} {k} re-made with {treat_name}")
                 continue
             rid = lambda ks: [log[x]["request_id"] for x in ks if log.get(x, {}).get("request_id")]
             body = {"text": say, "model_id": v["model_id"], "voice_settings": v.get("settings") or None,
@@ -207,11 +219,11 @@ def el_lines(cfg, ids):
                 body["seed"] = v["seed"]
             mp3, request_id, cost = el_post(v["id"], body)
             (d / f"{k}.mp3").write_bytes(mp3)
-            subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(d / f"{k}.mp3"), str(d / f"{k}.wav")], check=True)
+            to_wav(d / f"{k}.mp3", d / f"{k}.wav", treat_filter)
             dur = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0",
                                         str(d / f"{k}.wav")], capture_output=True, text=True, check=True).stdout)
             log[k] = {"text": say, "provider": "elevenlabs", "request_id": request_id, "duration": round(dur, 3),
-                      "characters": len(say), "billed": int(cost) if cost and cost.isdigit() else cost}
+                      "characters": len(say), "billed": int(cost) if cost and cost.isdigit() else cost, "treatment": treat_name}
             log_path.write_text(json.dumps(log, indent=1, ensure_ascii=False) + "\n")
             print(f"{fid} {k} {dur:.2f} s  billed {cost}  {say}")
 

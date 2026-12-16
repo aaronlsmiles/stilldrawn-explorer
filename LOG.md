@@ -2,6 +2,12 @@
 
 Newest first. Written to be read in public: no account names, IDs or private repos.
 
+## 2026-12-16 — the narrator's S sounds softened
+
+- The narrator's S sounds were slightly thick, a small slur. They sit around 3.3 kHz in this voice, where a clean S usually sits higher.
+- Each line now has a gentle dip at 3.3 kHz that acts only while an S is sounding: about 4.5 dB on the S, under half a decibel on the vowels. The words, timing, pictures and captions are unchanged, and nothing was read again.
+- The new cut lives at `films/v4/`; `films/v1/` to `films/v3/` stay where they are.
+
 ## 2026-12-15 — a deeper narrator
 
 - Both films are narrated again, by a deeper, rougher voice, designed for the studio in a fourth round of briefs. The words, pictures and captions are the same; only the reading changed.

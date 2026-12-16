@@ -437,6 +437,13 @@
    "picked": "m-london",
    "context_generation": "bd4b264a-422a-4f8e-b01e-7d017ddc5763",
    "version": null
+  },
+  "treatment": {
+   "name": "s-dip-gentle",
+   "on": true,
+   "filter": "adynamicequalizer=dfrequency=3300:dqfactor=2:tfrequency=3300:tqfactor=1.4:tftype=bell:mode=cutabove:attack=1:release=40:threshold=0.03:ratio=8:range=10",
+   "picked": "Aaron, 16 Dec 2026: 'current voice with the gentle dip: S down about 4.5 dB'",
+   "note": "A dynamic dip at 3.3 kHz while an S sounds (about -4.5 dB; vowels under 0.5 dB), applied to each line's WAV before the mix; the studio's house-voice spec holds the measurements and the A/B."
   }
  }
 }
