@@ -75,7 +75,7 @@ test("in-text links: the explorer link stays in the app; the other telling opens
   await page.goto("/about");
   await expect(page.locator("article").getByRole("link", { name: "StillDrawn Explorer" })).toHaveAttribute("href", "/explore");
   await expect(page.locator("article").getByRole("link", { name: "THESIS-object-first.md" })).toHaveAttribute("href", "/about?read=object");
-  await expect(page.locator("article").getByRole("link", { name: /doi:10\.5281/ })).toHaveAttribute("href", "https://doi.org/10.5281/zenodo.23072784");
+  await expect(page.locator("article").getByRole("link", { name: /doi:10\.5281/ })).toHaveAttribute("href", "https://doi.org/10.5281/zenodo.24107518");
 });
 
 test("no horizontal page scroll", async ({ page }) => {

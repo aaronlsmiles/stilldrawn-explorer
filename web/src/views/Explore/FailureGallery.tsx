@@ -22,8 +22,8 @@ export default function FailureGallery() {
   return (
     <main id="main" className="page gallery">
       <div className="title-row"><h1 tabIndex={-1}>Failure modes</h1></div>
-      <p className="finding">The paper's taxonomy, with the clips it names as exemplars. These tags were made by hand on {
-        new Set(modes.flatMap(([, m]) => m.clips)).size} clips; every other clip is untagged, not clean.</p>
+      <p className="finding">The paper's taxonomy, with the clips it names as exemplars. These tags cover {
+        new Set(modes.flatMap(([, m]) => m.clips)).size} clips, described from still frames by AI assistants and checked by me; every other clip is untagged, not clean.</p>
       {axes.map((axis) => (
         <section key={axis} className="g-axis" aria-labelledby={`ax-${axis}`}>
           <h2 id={`ax-${axis}`}>{AXIS[axis] ?? axis}</h2>

@@ -22,6 +22,7 @@ export function maskedAllowedFrom(m: Masked): Map<string, string> {
   int(m.test2.n_eligible_rows, "test2.n_eligible_rows");
   int(m.rows.length, "rows: the number of rows");
   int(m.rows.filter((r) => !r.eligible).length, "rows: the number left out");
+  int(new Set(m.rows.filter((r) => r.eligible).map((r) => r.panel)).size, "rows: distinct drawings among the eligible pairs");
   int(m.test2.min_f0_line_px_in_R, "test2.min_f0_line_px_in_R");
   int(m.test2.bootstrap.B, "test2.bootstrap.B");
   for (const mg of [16, 32, 64]) int(mg, "the margin grid");

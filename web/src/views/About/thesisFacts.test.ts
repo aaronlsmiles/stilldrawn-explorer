@@ -10,12 +10,13 @@ const HEADLINE = ["373", "288", "0.78", "2.64", "2.80", "4.79", "5.38", "9.2", "
 /** the A9 closing line's two ratios (masked.json all.aaron.m32: ratio_whole, ratio_masked) */
 const NEW_FIGURES = ["3.8", "3.3"];
 
-/** numbers in the prose: names, figure numbers, the amendment, links, image paths and the data line removed first */
+/** numbers in the prose: names, figure numbers, the amendment, links, image paths and the data line and dates removed first */
 function numbers(md: string) {
   const prose = md
     .replace(/!\[[^\]]*\]\([^)]*\)/g, "")
     .replace(/\]\([^)]*\)/g, "]")
     .replace(/^Data:.*$/m, "")
+    .replace(/\d{1,2} December 2026/g, "")
     .replace(/Gen-4\.5|Gen-4 Turbo|LTX-2\.3|Wan 2\.2|MiniMax H3|\bH3\b|\bA6\b|\bA9\b|Figure \d/g, "");
   return [...prose.matchAll(/−?\d+(?:\.\d+)?/g)].map((m) => m[0]);
 }

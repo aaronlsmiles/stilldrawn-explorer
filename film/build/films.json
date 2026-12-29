@@ -69,7 +69,7 @@
      "card": {
       "eyebrow": "StillDrawn Explorer",
       "title": "Is the stability score measuring stability, or stillness?",
-      "sub": "{n_clips_total} generated clips, each beside the hand-drawn still it was made from."
+      "sub": "{n_clips_total} generated clips, each beside the AI-generated ink still it was made from."
      },
      "seconds": 7,
      "captions": [

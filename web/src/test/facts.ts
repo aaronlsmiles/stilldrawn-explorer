@@ -39,6 +39,11 @@ export const ALLOWED = new Map<string, string>([
   ["24", "the clips reviewed frame by frame for the failure tags (release docs/TAXONOMY.md)"],
   [f(wanIdle[wanIdle.length - 1], 2), "Wan 2.2's last line-drift value on act-tone-2, camera push"],
   ["0", "the price lens at zero"],
+  ["0.56", "Wan 2.2's drift against its movement in the motion ladder (release analysis/out/a10_ladder.md)"],
+  ["48", "Wan 2.2's clips in the motion ladder (release analysis/out/a10_ladder.md)"],
+  ["20", "the clips in the human check (release human_check_results.json)"],
+  ["−0.42", "line drift against whether viewers saw the same picture, ρ (release human_check_results.json)"],
+  ["0.067", "the p of that ρ (release human_check_results.json)"],
 ]);
 if (genIdle.slice(-12).some((v) => v > 8)) ALLOWED.set("8", "Gen-4.5's line drift passes 8 px late in act-tone-2, camera push");
 for (const [k, v] of maskedAllowed()) if (!ALLOWED.has(k)) ALLOWED.set(k, v);

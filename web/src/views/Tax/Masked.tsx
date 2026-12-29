@@ -1,5 +1,5 @@
 // /tax/masked: A9 for what it is, exploratory and post-hoc. Test 2 first (does Gen-4.5's gap to Wan 2.2
-// shrink when drift is measured only where the prompt lets the drawing move?), then Test 1 and the
+// shrink when drift is measured only where the prompt does not let the drawing move?), then Test 1 and the
 // gallery. The contract loads lazily and on its own (data/load.ts loadMasked); the page suspends on it.
 import { masked as writeup } from "virtual:thesis";
 import { use, useEffect, useMemo, useRef, useState } from "react";
@@ -57,7 +57,7 @@ function Loaded({ debounceMs }: { debounceMs: number }) {
         <h1 tabIndex={-1}>{TITLE}</h1>
         <Chip />
       </div>
-      <p className="finding">Does Gen-4.5's gap to Wan 2.2 shrink when drift is measured only where the prompt lets the drawing move?
+      <p className="finding">Does Gen-4.5's gap to Wan 2.2 shrink when drift is measured only where the prompt does not let the drawing move?
         That is Test 2. Test 1, further down, asks whether the steadiest engines fail to do the motion they were asked for.</p>
 
       <div className="lens-switch masked-controls">

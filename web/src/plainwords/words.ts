@@ -12,8 +12,8 @@ export const CHAPTERS: Chapter[] = [
     title: "What this is",
     band: [
       "Here's what I was poking at.",
-      "Artists draw pictures in ink. Some computer programs can now take a still picture and make it move, like a tiny film.",
-      "I gave five of these programs the same ink drawings. I asked each one to make the drawing move, but to keep it exactly as it was drawn.",
+      "Some pictures are drawn in ink. Some computer programs can now take a still picture and make it move, like a tiny film.",
+      "I gave five of these programs the same set of ink drawings, which image programs had made. I asked each one to make the drawing move, but to keep it exactly as it was drawn.",
       "There are 373 little films here in all. Pick any one to watch it beside the drawing it came from.",
     ],
   },
@@ -68,7 +68,7 @@ export const SIDE_ROOMS: Record<string, Chapter & { next: string }> = {
     band: [
       "When a program spoils a drawing, it tends to do it in a few familiar ways.",
       "The ink might go soft and smudgy, like paint. Things in the picture might turn into something else. Or the framing might slide, as if the camera wandered off.",
-      "I sorted these by hand, watching films one frame at a time. Pick any picture to watch that film.",
+      "To sort them, computer helpers looked at still pictures from a few of the films. I checked what they said. Pick any picture to watch that film.",
     ],
   },
   "/tax/masked": {

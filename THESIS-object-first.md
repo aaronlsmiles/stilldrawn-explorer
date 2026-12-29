@@ -15,15 +15,15 @@ Then watch the clips again. Wan 2.2's barely move.
 
 ## Why it matters
 
-Measured by optical flow, Gen-4.5 moves 9.2 times as much as Wan 2.2, and 3.8 times as much as Gen-4 Turbo. Plot motion against drift and the engines line up (Figure 1). Their median motion and median line drift rank together at ρ = 0.90 (Spearman's rank correlation). The two orderings match except that the last two engines swap places. Inside four of the five engines, clips that move more drift more, at ρ 0.38 to 0.58. Wan 2.2 is the exception, at −0.007: it moves so little that there's nothing for drift to follow.
+Measured by optical flow, Gen-4.5 moves 9.2 times as much as Wan 2.2, and 3.8 times as much as Gen-4 Turbo. Plot motion against drift and the engines line up (Figure 1). Their median motion and median line drift rank together at ρ = 0.90 (Spearman's rank correlation). The two orderings match except that the last two engines swap places. Inside four of the five engines, clips that move more drift more, at ρ 0.38 to 0.58. Wan 2.2 is the exception, at −0.007: it moves so little that there's almost no motion for drift to follow. In a later test that asked for four levels of movement, Wan 2.2's drift did follow its movement (ρ 0.56, 48 clips).
 
 ![Figure 1: the motion against line drift scatter, one cross per engine](web/public/thesis/scatter-light.png)
 
 *Figure 1. Motion against line drift for the 164 standard clips, both axes on a log scale. Each cross is an engine's median, with its interquartile range. Hollow points are six clips generated between a first and a last frame; no comparison uses them. The engines that move more drift more. [Open it in the explorer](https://stilldrawn.studionephele.com/scatter).*
 
-So stability ranks stillness. Any metric that rewards a clip for staying like its first frame is maximised by a clip that doesn't move. This isn't peculiar to ink: VBench, a widely used video benchmark, pairs its consistency scores with a motion score for the same reason. A stability leaderboard with no motion beside it is mostly a ranking of who did least.
+So stability ranks stillness. Any metric that rewards a clip for staying like its first frame is maximised by a clip that doesn't move. This isn't peculiar to ink: VBench, a widely used video benchmark, pairs its consistency scores with a motion score for the same reason. A clip can score well by doing little, so a stability leaderboard has to be read beside each engine's movement.
 
-Matching doesn't fix it. A matched-motion comparison sets two engines side by side only where their motion ranges overlap. Five of the ten pairs have enough clips for that, and two of those five reverse. H3, last on line drift, beats Gen-4 Turbo at equal movement, and so does LTX-2.3. Wan 2.2 can't be compared with any other engine at equal motion.
+Matching doesn't settle it. Setting two engines side by side only where the middle half of their movement overlaps, five of the ten pairs have enough clips, and two of those five reverse: H3, last on line drift, beats Gen-4 Turbo, and so does LTX-2.3. Fitting drift against movement for each engine keeps the original order. So the ranking is not robust to how movement is controlled. A later registered test, on new clips, set Wan 2.2 beside Gen-4.5 where their movement overlapped. The gap did not halve: Gen-4.5 still drifted more, about five times as much on the registered overlap (nine clips each, with only three drawings in common) and two to three times as much when the overlap is drawn more widely.
 
 ## What it suggests
 
@@ -40,12 +40,15 @@ No price is the right one. A slider shows what a table can't: the ranking was al
 **The honest limits**
 - **Five engines.** With five points, ρ = 0.90 has an exact p of 0.083: suggestive, not proven.
 - **Thin comparisons.** A matched-motion comparison counts only when each engine has at least five clips in the overlap, so half the pairs drop out.
-- **Few failure tags.** They come from 24 clips reviewed frame by frame.
+- **Few failure tags.** They come from 24 clips, each seen as a strip of the drawing and three frames, described first by AI assistants and then checked by me.
 - **Modest human agreement.** People agree only loosely on whether a clip still looks hand-drawn (Krippendorff's α 0.21).
+- **Line drift tracked viewers least.** In the human check, on 20 clips, the other four measures clearly followed whether viewers saw the same picture. Line drift, which this ranking uses, did not clearly do so (ρ −0.42, p 0.067).
 - **Motion came later.** The motion measure was added after the fact, so it qualifies the results rather than restating them.
 
-That test has now run, as an exploratory, post-hoc follow-up registered before any masked number existed: on the 21 drawings it could test, measured only where the requested motion shouldn't reach, Gen-4.5's gap to Wan 2.2 barely moves, from 3.8× to 3.3× under the author's masks (3.9× under blind ones), and the order survives ([drift where nothing should move](https://stilldrawn.studionephele.com/tax/masked)).
+The obvious next test, measuring drift only where the requested motion shouldn’t reach, has now run, as an exploratory, post-hoc follow-up registered before any masked number existed: on the 21 drawing-and-motion pairs it could test (19 drawings), measured only where the requested motion shouldn't reach, Gen-4.5's gap to Wan 2.2 barely moves, from 3.8× to 3.3× under the author's masks (3.9× under blind ones), and the order survives ([drift where nothing should move](https://stilldrawn.studionephele.com/tax/masked)).
 
-Data: StillDrawn dataset (Aaron Smiles, 2026), CC BY 4.0, [doi:10.5281/zenodo.23072784](https://doi.org/10.5281/zenodo.23072784).
+Corrected 29 December 2026: this page said matching the movement does not fix it, called a stability leaderboard mostly a ranking of who did least, and left out that a second way of allowing for movement keeps the original order, that Wan 2.2's drift followed its movement in a later test, and that line drift tracked viewers least.
+
+Data: StillDrawn dataset (Aaron Smiles, 2026), CC BY 4.0, [doi:10.5281/zenodo.24107518](https://doi.org/10.5281/zenodo.24107518).
 
 The same argument, told finding first: [THESIS.md](THESIS.md).
