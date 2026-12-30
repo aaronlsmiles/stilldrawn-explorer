@@ -84,13 +84,14 @@ An additive "In plain words" layer tells the explorer's story to a bright 10–1
 
 Nothing was paid for. Every service ran on a free tier: Cloudflare R2 (media, well under the 10 GB free storage), Vercel Hobby, Supabase free, and Hume's free tier for the narration (~2,200 characters, 30 Oct). The domain, studionephele.com, was already owned before the card started. Hume's paid plan for commercial use of the voice belongs to planner card F6, not here.
 
-## Links: demo https://stilldrawn.studionephele.com · film https://media.studionephele.com/films/v4/stilldrawn-explorer/16x9.mp4 (9x16.mp4, .vtt; v1 and v2 stay at films/v1/ and films/v2/) · thesis https://stilldrawn.studionephele.com/about (THESIS.md) · repo https://github.com/aaronlsmiles/stilldrawn-explorer
+## Links: demo https://stilldrawn.studionephele.com · film https://media.studionephele.com/films/v5/stilldrawn-explorer/16x9.mp4 (9x16.mp4, .vtt; v1 and v2 stay at films/v1/ and films/v2/) · thesis https://stilldrawn.studionephele.com/about (THESIS.md) · repo https://github.com/aaronlsmiles/stilldrawn-explorer
 
 ## Next
 
 - **Done 30 Oct: P01 shipped.** Live at https://stilldrawn.studionephele.com (thesis at `/about`), repo public, films on R2, linked from aaronlsmiles.github.io. Phase 7 closed; every gate G0–G5 passed.
 - **Open, not blocking:**
   - Explore's phone LCP is 3.2 s on Lighthouse's simulated phone (target 2.5 s; 3.6 s was accepted in Phase 5). `/about` is not yet in `tools/lighthouse-preview.mjs`.
+  - **Films v5 uploaded 30 Dec 2026: the corrected lines** (explorer card "AI-generated ink still"; rating kit "scored without model names", "Does it still look drawn?"; two lines re-read; 16 objects checked through the public host). v1 to v4 stay.
   - **Films v3 uploaded 15 Dec 2026: a deeper, gruffer narrator** (Aaron's pick h-north-rasp-2 from a fourth design round, saved as "Studio Nephele narrator, north rasp"; same words, pictures and captions; all 25 lines checked by transcription; 16 objects at `films/v4/`; p01's target widened to 60–95 s, its tall cut runs 92.3 s, natural read kept). The site moves to v3 with its next release.
   - **Films v2 live 11 Dec 2026: the re-voice only** (ElevenLabs narrator designed in the account, read with eleven_v4; same words, pictures and captions; 16 objects at `films/v2/`, checked byte for byte through the public host; studionephele.com v1.75). p10's target is 43–48 s (was 43–47; the 16:9 cut runs 47.43 s, Aaron: keep the natural read). Still open for a later cut (v3): the tax line "charge each engine for its motion" reads the wrong way round (the lens credits motion); per-aspect caption timings for 9:16; a panel-model credit on the end cards. v1 is immutable at `films/v1/`.
   - Option 2 for the thesis page, kept for later: the live scatter and Tax board embedded in the text (about a day).

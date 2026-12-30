@@ -2,7 +2,7 @@
 
 Generated from `film/build/films.json` by `film/build/transcript.py`; edit the list, not this file. Each line is read by the film's voice and, unless marked *spoken only*, shown as the subtitle. Every figure comes from the data contract (`film/build/facts.py`). Lines play in order from their marks; the picture runs on if a line needs longer.
 
-**Voice:** Studio Nephele narrator, a voice designed with ElevenLabs (eleven_ttv_v3) and read with eleven_v4 (saved, id in films.json). Design prompt: "A man in his mid-thirties from south-east London, a mid-low voice with real texture and a slight rasp. He talks like an engineer showing a friend something odd he found at his desk: half-amused, quick, a little wry, thinking as he speaks. Unpolished and close, recorded in a quiet small room, natural breaths, uneven pacing, the odd tiny hesitation. Not a narrator, presenter, audiobook or advert voice; no announcer polish, no upward inflection at the ends of lines."
+**Voice:** Studio Nephele narrator, north rasp, a voice designed with ElevenLabs (eleven_ttv_v3) and read with eleven_v4 (saved, id in films.json). Design prompt: "A man in his late fifties from the north of England, a deep, husky, rasping voice with a hard, gritty texture and a plain northern accent. Laconic and dry, a man of few words who has seen it all: unhurried, flat, low in pitch, letting each line land before the next, a hint of dry humour on the question. Clear enough for a technical explanation. Close-miked, quiet room, natural breaths. Nothing polished or posh; never an announcer, trailer or advert voice, no upward inflection at the ends of lines."
 
 ## StillDrawn Explorer (P01)
 
@@ -30,9 +30,9 @@ About 926 characters (16:9 wording).
 
 | Beat | Spoken | Subtitle |
 |---|---|---|
-| hook | 6 raters, 20 clips, scored blind. Your turn. | 6 raters, 20 clips, scored blind. Your turn. |
+| hook | 6 raters, 20 clips, scored without model names. Your turn. | 6 raters, 20 clips, scored without model names. Your turn. |
 | session | First, each source still on its own. | First, each source still on its own. |
-| session | Then each clip beside its still. Still hand-drawn? Still the same picture? | Then each clip beside its still. Still hand-drawn? Still the same picture? |
+| session | Then each clip beside its still. Does it still look drawn? Still the same picture? | Then each clip beside its still. Does it still look drawn? Still the same picture? |
 | session | These answers are scripted. | These answers are scripted: the panel's mean, nudged by a fixed seed. |
 | session | 8 clips in all. | 8 clips in all. |
 | results | Then, where you land: how closely you agree with the panel, beside each rater. | Then, where you land: how closely you agree with the panel, beside each rater. |
@@ -41,4 +41,4 @@ About 926 characters (16:9 wording).
 | terminal | The kit behind it: one study file, one command. | The kit behind it: one study file, one command. |
 | end | blindpanel. Open source, MIT. | *spoken only* |
 
-About 459 characters (16:9 wording).
+About 481 characters (16:9 wording).

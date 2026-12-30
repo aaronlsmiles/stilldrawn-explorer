@@ -2,6 +2,12 @@
 
 Newest first. Written to be read in public: no account names, IDs or private repos.
 
+## 2026-12-30 — two wrong lines out of the films
+
+- The explorer film's title card said each clip sits beside "the hand-drawn still it was made from". No still was drawn by hand: image programs made all 29. The card now says "the AI-generated ink still".
+- The rating kit's film said "scored blind" and asked "Still hand-drawn?". It now says "scored without model names" and "Does it still look drawn?". Those two lines were read again; nothing else changed.
+- The new cut lives at `films/v5/`; `films/v1/` to `films/v4/` stay where they are.
+
 ## 2026-12-16 — the narrator's S sounds softened
 
 - The narrator's S sounds were slightly thick, a small slur. They sit around 3.3 kHz in this voice, where a clean S usually sits higher.
